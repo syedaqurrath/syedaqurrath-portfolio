@@ -2737,6 +2737,267 @@ button:focus-visible {
 }
 
 /* ----------------------------------------------------------
+   23. AI ENGINEERING PORTFOLIO REFRESH
+   ---------------------------------------------------------- */
+:root {
+  --navy-darkest: #071018;
+  --navy-dark: #0b1821;
+  --navy: #12313a;
+  --navy-medium: #1b5360;
+  --gold: #e3a84b;
+  --gold-light: #f3c978;
+  --gold-bright: #ffd98a;
+  --gold-glow: rgba(227, 168, 75, 0.22);
+  --text-primary: #e7f0ed;
+  --text-secondary: #a9bbb7;
+  --text-muted: #6c8583;
+  --glass-bg: rgba(11, 24, 33, 0.82);
+  --glass-border: rgba(123, 181, 170, 0.18);
+  --card-bg: rgba(18, 49, 58, 0.42);
+  --font-base: 'DM Sans', sans-serif;
+}
+
+body {
+  background: #071018;
+}
+
+h1, h2, h3, h4, h5, h6, .nav-logo, .hero-kicker, .section-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero {
+  text-align: left;
+  background: linear-gradient(135deg, #071018 0%, #0b1d27 55%, #102e35 100%);
+}
+
+.hero::before {
+  background-image: linear-gradient(rgba(120, 180, 170, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 180, 170, 0.05) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.hero::after {
+  width: 900px;
+  height: 600px;
+  background: radial-gradient(ellipse, rgba(227, 168, 75, 0.12), transparent 65%);
+}
+
+.hero-gradient-orb, .hero-particles, .particles-container {
+  display: none !important;
+}
+
+.hero-copy {
+  max-width: 920px;
+  gap: 22px;
+}
+
+.hero-logo-wrapper {
+  order: -1;
+}
+
+.hero-logo {
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  -webkit-text-fill-color: var(--gold);
+  filter: none;
+  animation: none;
+  margin-bottom: 0;
+}
+
+.hero-kicker, .section-eyebrow {
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin: 0;
+}
+
+.hero-kicker span {
+  color: var(--text-muted);
+  margin: 0 8px;
+}
+
+.hero-name {
+  max-width: 850px;
+  font-size: clamp(3.2rem, 7vw, 6.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+
+.hero-designation {
+  min-height: 2.1rem;
+  margin: 0;
+}
+
+.designation-item {
+  color: var(--gold-light);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-intro {
+  max-width: 670px;
+  font-size: 1.08rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.hero-buttons {
+  justify-content: flex-start;
+  margin: 8px 0 0;
+}
+
+.hero-socials {
+  justify-content: flex-start;
+}
+
+.hero-achievement-badges {
+  max-width: 720px;
+  justify-items: stretch;
+  margin-top: 16px;
+}
+
+.achievement-badge {
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.badge-value { font-size: 1.25rem; }
+.badge-label { font-size: 0.75rem; text-align: left; }
+
+.section-header {
+  text-align: left;
+  margin-bottom: 48px;
+}
+
+.section-divider {
+  margin-left: 0;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.section-title {
+  letter-spacing: -0.045em;
+}
+
+.about-text p { font-size: 1rem; }
+.about-card, .skill-category-modern, .focus-panel { border-radius: 8px; }
+
+.project-card-featured {
+  grid-column: 1 / -1;
+  padding: 32px;
+  border-color: rgba(227, 168, 75, 0.35);
+  background: linear-gradient(135deg, rgba(18, 49, 58, 0.82), rgba(11, 24, 33, 0.9));
+}
+
+.project-card-featured .project-title { font-size: 1.8rem; }
+.project-type-badge { color: var(--gold-light); }
+
+.architecture-flow, .project-actions, .skill-chip-list, .focus-list, .engineering-signals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.architecture-flow {
+  margin: 20px 0;
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+}
+
+.architecture-flow span, .engineering-signals span {
+  padding: 8px 11px;
+  border: 1px solid rgba(123, 181, 170, 0.24);
+  background: rgba(123, 181, 170, 0.07);
+  border-radius: 5px;
+}
+
+.architecture-flow i { color: var(--gold); font-size: 0.72rem; }
+
+.project-highlights {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 22px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.project-highlights i { color: var(--gold); margin-right: 8px; }
+.project-actions { margin-top: 24px; }
+.project-actions .btn-secondary { padding: 10px 16px; }
+
+.modern-skills-grid { margin-bottom: 30px; }
+.legacy-skills-grid { display: none; }
+.skill-category-modern { padding: 24px; }
+.skill-category-modern .skill-category-header { margin-bottom: 18px; }
+.skill-category-modern .skill-category-header h3 { font-size: 1.15rem; }
+.skill-chip { padding: 7px 10px; border-radius: 4px; font-size: 0.8rem; }
+.skill-chip.verified { color: var(--text-primary); background: rgba(123, 181, 170, 0.08); border: 1px solid rgba(123, 181, 170, 0.2); }
+.skill-note, .focus-note { margin: 18px 0 0; color: var(--text-muted); font-size: 0.78rem; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: var(--gold); }
+.status-dot.exploring { background: #8ab9b0; }
+
+.journey-section { background: #0a171f; }
+.journey-track { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; position: relative; margin-bottom: 60px; }
+.journey-track::before { content: ''; position: absolute; top: 16px; left: 7%; right: 7%; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(123, 181, 170, 0.25)); }
+.journey-step { position: relative; z-index: 1; display: grid; gap: 16px; padding-right: 14px; }
+.journey-step span { width: 33px; height: 33px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); background: #0a171f; font-size: 0.72rem; }
+.journey-step strong { max-width: 120px; color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; line-height: 1.25; }
+.journey-step.is-next span { border-color: var(--text-muted); color: var(--text-muted); }
+.journey-step.is-next strong { color: var(--text-muted); }
+.focus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.focus-panel { padding: 30px; }
+.focus-panel h3 { font-size: 1.45rem; margin: 12px 0 22px; }
+.focus-list span { padding: 8px 10px; border: 1px solid rgba(123, 181, 170, 0.18); color: var(--text-secondary); font-size: 0.82rem; }
+.engineering-panel { background: linear-gradient(145deg, rgba(18, 49, 58, 0.72), rgba(11, 24, 33, 0.82)); }
+.engineering-panel p:not(.section-eyebrow) { max-width: 500px; }
+.engineering-signals { margin-top: 24px; }
+.engineering-signals span { color: var(--gold-light); font-size: 0.78rem; }
+
+.labs-section { background: #071018; }
+.labs-section .section-subtitle { max-width: 620px; margin-left: 0; }
+.labs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lab-card { min-height: 100%; padding: 24px; border-radius: 8px; background: rgba(12, 29, 38, 0.72); }
+.lab-card:hover { transform: translateY(-4px); }
+.lab-card-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.lab-card-topline a { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--glass-border); border-radius: 50%; color: var(--text-secondary); transition: color var(--transition-fast), border-color var(--transition-fast); }
+.lab-card-topline a:hover { color: var(--gold); border-color: var(--gold); }
+.lab-badge { color: var(--gold-light); font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.lab-card h3 { font-size: 1.2rem; margin-bottom: 12px; }
+.lab-card p { font-size: 0.88rem; line-height: 1.65; }
+.lab-detail { display: grid; gap: 5px; margin: 20px 0; padding-top: 16px; border-top: 1px solid rgba(123, 181, 170, 0.14); }
+.lab-detail strong { color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; }
+.lab-detail span { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.55; }
+.lab-card .project-tech { margin-top: auto; }
+
+@media (max-width: 760px) {
+  html, body { overflow-x: clip; }
+  .hero { text-align: left; }
+  .hero-layout { padding-top: 120px; }
+  .hero-name { font-size: clamp(2.8rem, 15vw, 4.5rem); }
+  .hero-achievement-badges { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .project-card-featured { padding: 22px; }
+  .journey-track { grid-template-columns: 1fr; gap: 18px; margin-left: 8px; }
+  .journey-track::before { top: 16px; bottom: 16px; left: 16px; right: auto; width: 1px; height: auto; }
+  .journey-step { display: flex; align-items: center; gap: 14px; padding: 0; }
+  .journey-step strong { max-width: none; }
+  .focus-grid { grid-template-columns: 1fr; }
+  .labs-grid { grid-template-columns: 1fr; }
+  .architecture-flow { align-items: flex-start; }
+  .architecture-flow i { transform: rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo { animation: none; }
+}
+
+/* ----------------------------------------------------------
    22. RESPONSIVE BREAKPOINTS
    ---------------------------------------------------------- */
 

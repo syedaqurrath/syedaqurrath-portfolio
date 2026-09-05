@@ -933,6 +933,42 @@ document.addEventListener('DOMContentLoaded', () => {
   updateScrollProgress();
 
   /* ----------------------------------------------------------
+     18. CERTIFICATE IMAGE PREVIEW
+  ---------------------------------------------------------- */
+
+  const certificateModal = document.querySelector('#cert-modal');
+  const certificateModalImage = document.querySelector('#cert-modal-img');
+  const certificateCards = document.querySelectorAll('.cert-image-wrapper');
+
+  function closeCertificateModal() {
+    if (!certificateModal) return;
+    certificateModal.classList.remove('active');
+    document.body.style.overflow = '';
+    if (certificateModalImage) certificateModalImage.removeAttribute('src');
+  }
+
+  function openCertificateModal(card) {
+    const image = card.querySelector('img');
+    if (!certificateModal || !certificateModalImage || !image) return;
+
+    const imageSource = image.getAttribute('src') || image.currentSrc || image.src;
+    if (!imageSource) return;
+
+    certificateModalImage.src = imageSource;
+    certificateModalImage.alt = image.alt;
+    certificateModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.addEventListener('click', event => {
+    const card = event.target.closest('.cert-image-wrapper');
+    if (card) openCertificateModal(card);
+  });
+
+  certificateModal?.querySelector('.cert-modal-close')?.addEventListener('click', closeCertificateModal);
+  certificateModal?.querySelector('.cert-modal-overlay')?.addEventListener('click', closeCertificateModal);
+
+  /* ----------------------------------------------------------
      18. SECTION TRANSITION EFFECTS
   ---------------------------------------------------------- */
 
@@ -974,6 +1010,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Also close any open modals
       const modals = document.querySelectorAll('.modal.active, .modal.open, .lightbox.active');
       modals.forEach(modal => modal.classList.remove('active', 'open'));
+      closeCertificateModal();
     }
 
     // Tab navigation – ensure focus stays within mobile menu when open
@@ -1111,3 +1148,39 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
 }); // end DOMContentLoaded
+
+/* Certificate previews also bind safely when this script is loaded after DOMContentLoaded. */
+(function bindCertificatePreview() {
+  function initialize() {
+    const modal = document.querySelector('#cert-modal');
+    const modalImage = document.querySelector('#cert-modal-img');
+    if (!modal || !modalImage || modal.dataset.previewBound === 'true') return;
+
+    const close = () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      modalImage.removeAttribute('src');
+    };
+
+    document.addEventListener('click', event => {
+      const card = event.target.closest('.cert-image-wrapper');
+      const image = card?.querySelector('img');
+      if (!image) return;
+
+      modalImage.src = image.getAttribute('src') || image.currentSrc || image.src;
+      modalImage.alt = image.alt;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    modal.querySelector('.cert-modal-close')?.addEventListener('click', close);
+    modal.querySelector('.cert-modal-overlay')?.addEventListener('click', close);
+    modal.dataset.previewBound = 'true';
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
